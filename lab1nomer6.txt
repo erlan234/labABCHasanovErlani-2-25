@@ -1,0 +1,33 @@
+  #include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "rus");
+    
+    string bin;
+    cout << "Введите двоичное число (например, 55.55): ";
+    cin >> bin;
+    
+    double rtx = 0;// итоговое число 
+    bool Point = false;// находим точку
+    int Power = 1;  // для дробной части
+    
+    for (char c : bin) {
+        if (c == '.') {
+            Point = true;
+        } else if (Point) { 
+            // если дробная часть: делим на 2
+            rtx += (c - '0') / (double)(1 << Power);//сдвигаем влево 
+            Power++;
+        } else {
+            // если целая часть: умножаем на 2 и добавляем цифру
+            rtx = rtx * 2 + (c - '0');
+        }
+    }
+    
+    cout << "Десятичное число: " << rtx << endl;
+    
+    return 0;
+}
