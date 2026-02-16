@@ -1,0 +1,21 @@
+ #include <iostream>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+
+
+int main() {
+    double value = 0.1;  // исходное число
+
+    float a = static_cast<float>(value);   // в одинарной точности
+    double b = static_cast<double>(a);     // приводим обратно к double для сравнения
+
+    double difference = abs(b - value);
+
+    cout << setprecision(15);
+    cout << "Исходное число: " << value << endl;
+    cout << "Во float (как double): " << b << endl;
+    cout << "Разница: " << difference << endl;
+
+    return 0;
+}
